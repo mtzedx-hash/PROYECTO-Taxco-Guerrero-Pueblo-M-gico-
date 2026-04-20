@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taxco de Alarcón | Guerrero | Ángel Eduardo</title>
+    
+    <style>
+        /* Definición de Colores y Tipografía */
+        :root {
+            --color-plata: #bdc3c7; /* Gris Plata */
+            --color-terracota: #e67e22; /* Naranja Terracota (Tejas) */
+            --color-rojo-colonial: #a94442; /* Rojo Teja (Acentos) */
+            --color-fondo: #fcfcfc;
+            --color-texto: #333;
+            --fuente-principal: 'Palatino', 'Georgia', serif; /* Tipografía clásica */
+        }
+
+        /* Estilos Globales */
+        * { box-sizing: border-box; }
+        body {
+            font-family: var(--fuente-principal);
+            line-height: 1.8;
+            margin: 0;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+        }
+
+        /* CABECERA (Header) con imagen panorámica de Taxco */
+        header {
+            background-color: #333;
+            /* Imagen de fondo real de Taxco, Guerrero */
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), 
+                              url('https://upload.wikimedia.org/wikipedia/commons/1/1e/Taxco_panoramica.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        header h1 {
+            margin: 0;
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+        header p { margin: 10px 0 0; font-weight: 300; font-size: 1.2rem; }
+
+        /* MENÚ DE NAVEGACIÓN (Nav) - Requisito Obligatorio */
+        nav {
+            background-color: #f8f9fa;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-bottom: 2px solid var(--color-plata);
+        }
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        nav ul li a {
+            display: block;
+            color: #333;
+            text-decoration: none;
+            padding: 15px 20px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: color 0.3s, background-color 0.3s;
+        }
+        nav ul li a:hover {
+            color: var(--color-rojo-colonial);
+            background-color: #e9ecef;
+        }
+
+        /* CONTENIDO PRINCIPAL (Main) - Requisito Obligatorio */
+        main {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 15px;
+        }
+
+        /* Estilos de Sección (Section) */
+        section {
+            background: white;
+            padding: 40px;
+            margin-bottom: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid transparent;
+            transition: border-color 0.3s;
+        }
+        section:hover {
+            border-left-color: var(--color-terracota);
+        }
+        section h2 {
+            color: var(--color-rojo-colonial);
+            margin-top: 0;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        /* Estilos de Artículo (Article) */
+        article p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 30px;
+            text-align: justify;
+        }
+
+        /* CONTENEDOR DE IMÁGENES (Requisito: Mínimo 2 por sección) */
+        .contenedor-imagenes {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Estilo de Imagen Responsiva que asegura que SE VEAN y sean de Taxco */
+        .img-taxco {
+            width: calc(50% - 10px);
+            min-width: 280px;
+            height: 300px;
+            object-fit: cover; /* Recorta la imagen para que llene el espacio sin deformarse */
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .img-taxco:hover {
+            transform: scale(1.03);
+        }
+
+        /* Estilos Específicos para la Sección GALERÍA (Grid) */
+        .grilla-galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .img-galeria {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        /* PIE DE PÁGINA (Footer) - Requisito Obligatorio */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            background: #2c3e50; /* Azul Grisáceo Oscuro */
+            color: white;
+            border-radius: 10px 10px 0 0;
+        }
+        footer p { margin: 5px 0; }
+        .autor { font-weight: bold; color: var(--color-plata); }
+
+        /* Ajustes Responsivos para Pantallas Pequeñas */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.5rem; }
+            nav ul { flex-direction: column; }
+            nav ul li a { padding: 12px; border-bottom: 1px solid #eee; text-align: center; }
+            section { padding: 30px; }
+            .contenedor-imagenes { flex-direction: column; }
+            .img-taxco { width: 100%; height: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>Taxco de Alarcón</h1>
+            <p>La Ciudad de Plata, Guerrero | Pueblo Mágico de México</p>
+        </div>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#informacion">Información</a></li>
+            <li><a href="#plata">La Plata</a></li>
+            <li><a href="#cultura">Cultura</a></li>
+            <li><a href="#galeria">Galería</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <main>
+
+        <section id="inicio">
+            <article>
+                <h2>Bienvenido a Taxco, Guerrero</h2>
+                <p>Taxco de Alarcón es una ciudad única enclavada en la región Norte del estado de Guerrero. Famoso por sus estrechas calles empedradas, sus casas blancas con techos de teja roja y la imponente Parroquia de Santa Prisca, este Pueblo Mágico es el corazón de la tradición platera de México y un destino turístico inigualable que combina historia, arte y naturaleza.</p>
+                
+                <div class="contenedor-imagenes">
+                    <img src="5.webp" alt="Parroquia de Santa Prisca, Taxco">
+                    <img src="6.webp" alt="Calle colonial de Taxco">
+                </div>
+            </article>
+        </section>
+
+        <section id="informacion">
+            <article>
+                <h2>Historia y Arquitectura</h2>
+                <p>Ubicada en la Sierra Madre del Sur, la historia de Taxco está ligada a la minería de plata desde la época colonial. Gracias al auge platero del siglo XVIII, impulsado por José de la Borda, la ciudad construyó monumentos impresionantes como la Parroquia de Santa Prisca. Su arquitectura barroca y su trazo urbano colonial han sido preservados, convirtiéndola en un tesoro histórico de Guerrero.</p>
+                <div class="contenedor-imagenes">
+                    <img src="1.webp" alt="Plaza Borda, Taxco">
+                    <img src="3.webp" alt="Fachada barroca Santa Prisca">
+                </div>
+            </article>
+        </section>
+
+        <section id="plata">
+            <article>
+                <h2>Capital Mundial de la Plata</h2>
+                <p>Taxco es sinónimo de plata. La ciudad revivió su tradición platera en el siglo XX, convirtiéndose en el centro artesanal más importante de México. Sus cientos de talleres y tiendas ofrecen joyería y objetos de arte de la más alta calidad, reconocidos internacionalmente. Visitar el Tianguis de la Plata es una experiencia indispensable para los amantes del diseño y la artesanía.</p>
+                <div class="contenedor-imagenes">
+                    <img src="2.webp" alt="Artesanía en plata, Taxco">
+                    <img src="4.webp" alt="Escultura de plata detallada">
+                </div>
+            </article>
+        </section>
+
+        <section id="cultura">
+            <article>
+                <h2>Tradiciones y Gastronomía de Guerrero</h2>
+                <p>La cultura de Taxco es rica y vibrante. La Semana Santa es famosa por sus procesiones solemnes, como la de los encapuchados. En gastronomía, deleita tu paladar con los platillos típicos guerrerenses: Pozole Guerrerense, Mole Rojo y los peculiares "Jumiles". La artesanía local también incluye textiles y cerámica con diseños únicos de la región.</p>
+                <div class="contenedor-imagenes">
+                    <img src="7.webp" alt="Gastronomía regional guerrerense">
+                    <img src="8.jpg" alt="Procesión Semana Santa, Taxco">
+                </div>
+            </article>
+        </section>
+
+        <section id="galeria">
+            <article>
+                <h2>Galería de Taxco, Guerrero</h2>
+                <div class="grilla-galeria">
+                    <img src="1.webp" alt="Atardecer en Taxco" class="img-galeria">
+                    <img src="2.webp" alt="Rincón colonial Taxco" class="img-galeria">
+                    <img src="3.webp" alt="Interior Santa Prisca" class="img-galeria">
+                    <img src="4.webp" alt="Callejoneada nocturna Taxco" class="img-galeria">
+                </div>
+            </article>
+        </section>
+
+        <section id="contacto">
+            <article>
+                <h2>Visita Guerrero</h2>
+                <p>Taxco de Alarcón te espera con los brazos abiertos. Ubicado a pocas horas de la Ciudad de México y Acapulco, es el destino perfecto para una escapada cultural o romántica. Ven y descubre por qué somos la joya colonial de Guerrero. ¡Prepara tu viaje a la Ciudad de Plata y vive la magia de nuestro Pueblo Mágico!</p>
+                <div class="contenedor-imagenes">
+                    <img src="2.webp" alt="Letrero de bienvenida Taxco">
+                    <img src="7.webp" alt="Vista panorámica final Taxco">
+                </div>
+            </article>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <p class="autor">Desarrollado por: Martínez Pascual Ángel Eduardo</p>
+            <p>&copy; 2026. Proyecto Final HTML5 - Taxco, Guerrero.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('nav a').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
